@@ -7,7 +7,7 @@ import { Scores } from "./components/Scores";
 import { StartScreen } from "./components/StartScreen";
 import { SuperScreen } from "./components/SuperScreen";
 import { TurnScreen } from "./components/TurnScreen";
-import { answer, loadGame, newGame, next, saveGame, type Game } from "./game";
+import { answer, earnedGift, loadGame, newGame, next, saveGame, type Game } from "./game";
 import { playCorrect, playWrong } from "./sound";
 
 function toggleFullscreen() {
@@ -71,6 +71,7 @@ export function App() {
         key={game.at}
         step={game.steps[game.at]}
         result={game.results[game.at]}
+        gift={earnedGift(game)}
         isLast={game.at === game.steps.length - 1}
         onAnswer={handleAnswer}
         onNext={() => setGame(next(game))}

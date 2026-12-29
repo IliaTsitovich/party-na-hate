@@ -561,6 +561,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Яна",
+      gift: { after: 3, video: "D1l2U6bQRGU", text: "Яна, это для тебя. Я весь твой" },
       questions: [
         {
           text: "Что значит SPF 50 на креме?",

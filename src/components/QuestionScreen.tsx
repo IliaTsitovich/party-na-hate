@@ -1,6 +1,8 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { questionOf, worth, type Result, type Step } from "../game";
 import { quiz } from "../quiz";
+import type { Gift } from "../types";
+import { GiftCard } from "./GiftCard";
 import { MemeTask } from "./MemeTask";
 import { playTick } from "../sound";
 
@@ -9,12 +11,13 @@ const images = import.meta.glob<string>("../assets/images/*", { eager: true, que
 interface Props {
   step: Step;
   result: Result | undefined;
+  gift: Gift | undefined;
   isLast: boolean;
   onAnswer: (choice: number | null) => void;
   onNext: () => void;
 }
 
-export function QuestionScreen({ step, result, isLast, onAnswer, onNext }: Props) {
+export function QuestionScreen({ step, result, gift, isLast, onAnswer, onNext }: Props) {
   const player = quiz.players[step.player];
   const question = questionOf(step);
   const answers = [question.correct, ...question.wrong];
@@ -95,7 +98,7 @@ export function QuestionScreen({ step, result, isLast, onAnswer, onNext }: Props
           );
         })}
       </div>
-      {result ? <Verdict result={result} isLast={isLast} onNext={onNext} /> : <Hint />}
+      {result ? <Verdict result={result} gift={gift} isLast={isLast} onNext={onNext} /> : <Hint />}
     </main>
   );
 }
@@ -110,7 +113,7 @@ function Hint() {
   );
 }
 
-function Verdict({ result, isLast, onNext }: { result: Result; isLast: boolean; onNext: () => void }) {
+function Verdict({ result, gift, isLast, onNext }: Pick<Props, "gift" | "isLast" | "onNext"> & { result: Result }) {
   return (
     <div className={`verdict ${result.correct ? "ok" : "no"}`}>
       <div className="outcome">
@@ -130,7 +133,7 @@ function Verdict({ result, isLast, onNext }: { result: Result; isLast: boolean; 
         ) : (
           <>
             <div className="big">Верно, +{result.points}</div>
-            <div className="lead">Штрафа нет, можно выдохнуть</div>
+            {gift ? <GiftCard gift={gift} /> : <div className="lead">Штрафа нет, можно выдохнуть</div>}
           </>
         )}
       </div>

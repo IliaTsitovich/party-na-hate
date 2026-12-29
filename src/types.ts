@@ -17,6 +17,16 @@ export interface Meme {
   answer: string;
 }
 
+/** Видео-открытка за верные ответы */
+export interface Gift {
+  /** После какого по счёту верного ответа она появляется */
+  after: number;
+  /** Код видео на YouTube */
+  video: string;
+  /** Надпись поверх видео */
+  text: string;
+}
+
 export interface Player {
   name: string;
   questions: Question[];
@@ -24,6 +34,7 @@ export interface Player {
   superQuestions: Question[];
   /** Личные задания: достаются только этому игроку, с первой же ошибки, каждое один раз */
   tasks?: string[];
+  gift?: Gift;
 }
 
 export interface Quiz {

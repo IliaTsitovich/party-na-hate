@@ -58,6 +58,14 @@ export const questionCount = (game: Game, step: Step) =>
 export const score = (game: Game, player: number) =>
   game.results.reduce((sum, r) => sum + (r.player === player ? r.points : 0), 0);
 
+/** Открытка, если именно этот верный ответ её заработал */
+export function earnedGift(game: Game) {
+  const { player } = game.steps[game.at];
+  const gift = quiz.players[player].gift;
+  const correct = game.results.filter((r) => r.player === player && r.correct).length;
+  return game.results[game.at]?.correct && correct === gift?.after ? gift : undefined;
+}
+
 /** Раздаёт чужие темы: никому не достаётся своя, и по возможности темы не повторяются */
 function superSteps(players: number[]): Step[] {
   const everyone = quiz.players.map((_, i) => i);
