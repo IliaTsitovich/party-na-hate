@@ -32,7 +32,7 @@ function GiftDialog({ gift, onClose }: { gift: Gift; onClose: () => void }) {
         <>
           <div className="frame" style={{ "--ratio": gift.ratio } as CSSProperties}>
             <Video name={gift.video} once={gift.once} />
-            <p style={{ top: `${gift.textTop}%` }}>{gift.text}</p>
+            {gift.text && <p style={{ top: `${gift.textTop ?? 84}%` }}>{gift.text}</p>}
           </div>
           <button key="done" type="button" className="go" data-main autoFocus onClick={onClose}>
             Вернуться к игре

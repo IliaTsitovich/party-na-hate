@@ -28,9 +28,9 @@ export interface Gift {
   /** Проиграть один раз и замереть на последнем кадре, а не крутить по кругу. Только для своих .mp4 */
   once?: boolean;
   /** На какой высоте надпись: 0 верх видео, 100 низ */
-  textTop: number;
-  /** Надпись поверх видео */
-  text: string;
+  textTop?: number;
+  /** Надпись поверх видео, можно без неё */
+  text?: string;
 }
 
 export interface Player {

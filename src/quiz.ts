@@ -157,7 +157,7 @@ export const quiz: Quiz = {
   players: [
     {
       name: "Максим",
-      gift: { after: 3, video: "maxim.mp4", ratio: 16 / 9, textTop: 84, text: "Максим, это видео для тебя" },
+      gift: { after: 3, video: "maxim.mp4", ratio: 16 / 9 },
       questions: [
         {
           text: "Максим, ценник мы закрыли. Какая это мойка Kärcher?",
