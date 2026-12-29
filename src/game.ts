@@ -1,6 +1,7 @@
 import { quiz } from "./quiz";
 
 const STORAGE_KEY = "ny-quiz-3";
+const MEMES_KEY = "ny-quiz-memes";
 
 export interface Step {
   player: number;
@@ -103,12 +104,48 @@ export function newGame(players: number[], count: number): Game {
 const MEME_EVERY = 3;
 const personalTasks = new Set(quiz.players.flatMap((p) => p.tasks ?? []));
 
-/** Каждый третий штраф, начиная со второго, достаётся мему, пока мемы не кончатся */
+/** Сколько раз каждый мем уже показывали в этом браузере, во всех играх */
+function memeCounts(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(MEMES_KEY) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/** Случайный мем: в этой игре не повторяется, а виденные в прошлых играх ждут, пока покажут остальные */
+function pickMeme(results: Result[]): number | undefined {
+  const counts = memeCounts();
+  const times = (i: number) => counts[quiz.memes[i].image] ?? 0;
+  const left = quiz.memes.map((_, i) => i).filter((i) => !results.some((r) => r.penalty?.meme === i));
+  if (!left.length) return undefined;
+  const least = Math.min(...left.map(times));
+  const meme = pick(left.filter((i) => times(i) === least));
+  try {
+    localStorage.setItem(MEMES_KEY, JSON.stringify({ ...counts, [quiz.memes[meme].image]: times(meme) + 1 }));
+  } catch {
+    // без хранилища мемы просто случайные
+  }
+  return meme;
+}
+
+/** В каждой тройке штрафов один мем, на случайном месте: заранее не угадать, кому он достанется */
 function nextMeme(results: Result[]): number | undefined {
   const penalties = results.flatMap((r) => r.penalty ?? []).filter((p) => !personalTasks.has(p.task));
-  if (penalties.length % MEME_EVERY !== 1) return undefined;
-  const left = quiz.memes.map((_, i) => i).filter((i) => !penalties.some((p) => p.meme === i));
-  return left.length ? pick(left) : undefined;
+  const place = penalties.length % MEME_EVERY;
+  const block = place ? penalties.slice(-place) : [];
+  if (block.some((p) => p.meme !== undefined)) return undefined;
+  return Math.random() < 1 / (MEME_EVERY - place) ? pickMeme(results) : undefined;
+}
+
+/** Обновили страницу на открытом меме: вместо него выпадает другой */
+function swapMeme(game: Game): Game {
+  const result = game.results[game.at];
+  if (game.phase !== "question" || result?.penalty?.meme === undefined) return game;
+  const meme = pickMeme(game.results);
+  if (meme === undefined) return game;
+  const swapped = { ...result, penalty: { ...result.penalty, task: quiz.memes[meme].text, meme } };
+  return { ...game, results: [...game.results.slice(0, -1), swapped] };
 }
 
 function nextPenalty(player: number, results: Result[]) {
@@ -148,7 +185,7 @@ export function next(game: Game): Game {
   return { ...game, at, phase: superStarts ? "super" : "turn" };
 }
 
-// Сохраняем ход игры, чтобы случайное обновление страницы ничего не сбросило.
+// Сохраняем ход игры, чтобы случайное обновление страницы не сбросило счёт. Меняется только открытый мем.
 // Если состав или число вопросов изменились, старая игра не подходит.
 const signature = JSON.stringify(quiz.players.map((p) => [p.name, p.questions.length, p.superQuestions.length]));
 
@@ -164,7 +201,7 @@ export function saveGame(game: Game | null) {
 export function loadGame(): Game | null {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-    return saved?.signature === signature ? saved.game : null;
+    return saved?.signature === signature ? swapMeme(saved.game) : null;
   } catch {
     return null;
   }
