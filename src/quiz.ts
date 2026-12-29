@@ -360,6 +360,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Вероника",
+      gift: { after: 3, video: "veronika.mp4", ratio: 4 / 7 },
       questions: [
         {
           text: "Что по классике просят сделать, пока начинает действовать наркоз?",
