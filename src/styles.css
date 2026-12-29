@@ -43,7 +43,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .roster{display:flex;flex-wrap:wrap;gap:calc(1*var(--u))}
 .who{background:var(--needle);padding:calc(.9*var(--u)) calc(1.6*var(--u));border-radius:calc(1*var(--u));text-align:left}
 .who b{display:block;font-size:calc(2*var(--u))}
-.who span{color:var(--frost);font-size:calc(1.4*var(--u))}
 .who[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 2px var(--needle)}
 .who[aria-pressed=false] b{text-decoration:line-through;color:var(--frost)}
 
@@ -106,3 +105,4 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 .pic .answers{align-self:start;grid-template-columns:1fr;gap:calc(.8*var(--u))}
 .pic .answer{min-height:calc(4.2*var(--u));padding:calc(.5*var(--u)) calc(1.6*var(--u));font-size:calc(2*var(--u))}
 .emoji{display:grid;place-items:center;background:var(--needle);font-size:calc(9*var(--u));line-height:1.1;white-space:nowrap}
+.super h2{font-size:calc(9*var(--u))}

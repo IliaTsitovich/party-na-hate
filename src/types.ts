@@ -10,8 +10,9 @@ export interface Question {
 
 export interface Player {
   name: string;
-  topic: string;
   questions: Question[];
+  /** Вопросы из темы этого игрока для супер-игры, отвечают на них другие */
+  superQuestions: Question[];
 }
 
 export interface Quiz {
@@ -20,6 +21,8 @@ export interface Quiz {
   timer: number;
   /** Первый вопрос стоит points, второй 2 × points и так далее */
   points: number;
+  /** Очки за каждый вопрос супер-игры */
+  superPoints: number;
   drinks: string[];
   tasks: string[];
   players: Player[];

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import { worth, type Result, type Step } from "../game";
+import { questionOf, worth, type Result, type Step } from "../game";
 import { quiz } from "../quiz";
 import { playTick } from "../sound";
 
@@ -15,7 +15,7 @@ interface Props {
 
 export function QuestionScreen({ step, result, isLast, onAnswer, onNext }: Props) {
   const player = quiz.players[step.player];
-  const question = player.questions[step.question];
+  const question = questionOf(step);
   const answers = [question.correct, ...question.wrong];
   const image = question.image && images[`../assets/images/${question.image}`];
 
@@ -58,7 +58,8 @@ export function QuestionScreen({ step, result, isLast, onAnswer, onNext }: Props
     <main id="stage" className={image || question.emoji ? "ask pic" : "ask"}>
       <div className="qhead">
         <div>
-          <b>{player.name}</b> · {worth(step.question)} очков
+          <b>{player.name}</b> · {worth(step)} очков
+          {step.isSuper && ` · чужая тема: ${quiz.players[step.source].name}`}
         </div>
         {open && quiz.timer > 0 && (
           <button

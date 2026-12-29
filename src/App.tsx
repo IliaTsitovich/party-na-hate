@@ -5,6 +5,7 @@ import { Garland } from "./components/Garland";
 import { QuestionScreen } from "./components/QuestionScreen";
 import { Scores } from "./components/Scores";
 import { StartScreen } from "./components/StartScreen";
+import { SuperScreen } from "./components/SuperScreen";
 import { TurnScreen } from "./components/TurnScreen";
 import { answer, loadGame, newGame, next, saveGame, type Game } from "./game";
 import { playCorrect, playWrong } from "./sound";
@@ -50,7 +51,9 @@ export function App() {
   if (!game) {
     screen = <StartScreen onStart={(players) => setGame(newGame(players))} onFullscreen={toggleFullscreen} />;
   } else if (game.phase === "turn") {
-    screen = <TurnScreen step={game.steps[game.at]} onShow={() => setGame({ ...game, phase: "question" })} />;
+    screen = <TurnScreen game={game} onShow={() => setGame({ ...game, phase: "question" })} />;
+  } else if (game.phase === "super") {
+    screen = <SuperScreen game={game} onStart={() => setGame({ ...game, phase: "turn" })} />;
   } else if (game.phase === "question") {
     screen = (
       <QuestionScreen

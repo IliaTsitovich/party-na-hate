@@ -1,10 +1,13 @@
 import { quiz } from "./quiz";
 
-const STORAGE_KEY = "ny-quiz";
+const STORAGE_KEY = "ny-quiz-2";
 
 export interface Step {
   player: number;
+  /** Чья тема: в супер-игре это другой игрок */
+  source: number;
   question: number;
+  isSuper: boolean;
   /** Порядок ответов на экране: 0 = верный, 1–3 = неверные */
   order: number[];
 }
@@ -23,7 +26,7 @@ export interface Game {
   steps: Step[];
   at: number;
   results: Result[];
-  phase: "turn" | "question" | "final";
+  phase: "turn" | "question" | "super" | "final";
 }
 
 const pick = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
@@ -37,20 +40,46 @@ function shuffle<T>(list: T[]): T[] {
   return a;
 }
 
-export const worth = (question: number) => quiz.points * (question + 1);
+export const worth = (step: Step) => (step.isSuper ? quiz.superPoints : quiz.points * (step.question + 1));
+
+const pool = (step: Pick<Step, "source" | "isSuper">) =>
+  step.isSuper ? quiz.players[step.source].superQuestions : quiz.players[step.source].questions;
+
+export const questionOf = (step: Step) => pool(step)[step.question];
+
+/** Сколько всего вопросов у игрока в этой части игры */
+export const questionCount = (game: Game, step: Step) =>
+  game.steps.filter((s) => s.player === step.player && s.isSuper === step.isSuper).length;
 
 export const score = (game: Game, player: number) =>
   game.results.reduce((sum, r) => sum + (r.player === player ? r.points : 0), 0);
 
-/** Ходим по кругу: сначала первый вопрос каждому, потом второй и так далее */
+/** Раздаёт чужие темы: никому не достаётся своя, и по возможности темы не повторяются */
+function superSteps(players: number[]): Step[] {
+  const everyone = quiz.players.map((_, i) => i);
+  const rounds = Math.min(...quiz.players.map((p) => p.superQuestions.length));
+  const seen = new Map(players.map((p) => [p, [p]]));
+  const steps: Step[] = [];
+  for (let question = 0; question < rounds; question++) {
+    let sources = shuffle(everyone);
+    while (players.some((p, i) => seen.get(p)!.includes(sources[i]))) sources = shuffle(everyone);
+    players.forEach((player, i) => {
+      seen.get(player)!.push(sources[i]);
+      steps.push({ player, source: sources[i], question, isSuper: true, order: shuffle([0, 1, 2, 3]) });
+    });
+  }
+  return steps;
+}
+
+/** Ходим по кругу: сначала первый вопрос каждому, потом второй и так далее. В конце супер-игра. */
 export function newGame(players: number[]): Game {
   const rounds = Math.max(...players.map((p) => quiz.players[p].questions.length));
   const steps: Step[] = [];
   for (let question = 0; question < rounds; question++)
     for (const player of players)
       if (quiz.players[player].questions[question])
-        steps.push({ player, question, order: shuffle([0, 1, 2, 3]) });
-  return { players, steps, at: 0, results: [], phase: "turn" };
+        steps.push({ player, source: player, question, isSuper: false, order: shuffle([0, 1, 2, 3]) });
+  return { players, steps: [...steps, ...superSteps(players)], at: 0, results: [], phase: "turn" };
 }
 
 /** Задания не повторяются, пока не прозвучат все */
@@ -62,27 +91,29 @@ function nextTask(results: Result[]): string {
 
 export function answer(game: Game, choice: number | null): Game {
   if (game.phase !== "question" || game.results[game.at]) return game;
-  const { player, question } = game.steps[game.at];
+  const step = game.steps[game.at];
+  const { player } = step;
   const correct = choice === 0;
   const result: Result = {
     player,
     choice,
     correct,
-    points: correct ? worth(question) : 0,
+    points: correct ? worth(step) : 0,
     penalty: correct ? null : { drink: pick(quiz.drinks), task: nextTask(game.results) },
   };
   return { ...game, results: [...game.results, result] };
 }
 
 export function next(game: Game): Game {
-  return game.at === game.steps.length - 1
-    ? { ...game, phase: "final" }
-    : { ...game, at: game.at + 1, phase: "turn" };
+  if (game.at === game.steps.length - 1) return { ...game, phase: "final" };
+  const at = game.at + 1;
+  const superStarts = game.steps[at].isSuper && !game.steps[game.at].isSuper;
+  return { ...game, at, phase: superStarts ? "super" : "turn" };
 }
 
 // Сохраняем ход игры, чтобы случайное обновление страницы ничего не сбросило.
 // Если состав или число вопросов изменились, старая игра не подходит.
-const signature = JSON.stringify(quiz.players.map((p) => [p.name, p.questions.length]));
+const signature = JSON.stringify(quiz.players.map((p) => [p.name, p.questions.length, p.superQuestions.length]));
 
 export function saveGame(game: Game | null) {
   try {

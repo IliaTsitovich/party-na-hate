@@ -24,7 +24,6 @@ export function StartScreen({ onStart, onFullscreen }: Props) {
         {quiz.players.map((player, i) => (
           <button key={i} type="button" className="who" aria-pressed={!away.includes(i)} onClick={() => toggle(i)}>
             <b>{player.name}</b>
-            <span>{player.topic}</span>
           </button>
         ))}
       </div>
