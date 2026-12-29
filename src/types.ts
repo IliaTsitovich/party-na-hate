@@ -8,6 +8,15 @@ export interface Question {
   emoji?: string;
 }
 
+/** Задание с картинкой: выпадает вместо обычного */
+export interface Meme {
+  /** Имя файла из src/assets/memes */
+  image: string;
+  text: string;
+  /** Если указать, в игре появится кнопка «Показать ответ». Без него судит компания. */
+  answer?: string;
+}
+
 export interface Player {
   name: string;
   questions: Question[];
@@ -27,5 +36,6 @@ export interface Quiz {
   superPoints: number;
   drinks: string[];
   tasks: string[];
+  memes: Meme[];
   players: Player[];
 }

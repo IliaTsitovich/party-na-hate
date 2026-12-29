@@ -77,7 +77,7 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 .verdict.ok .big{color:var(--mint)}
 .outcome{flex:1;min-width:0}
 .choice{display:flex;align-items:center;gap:calc(1.2*var(--u));margin-top:calc(.5*var(--u))}
-.choice b{background:var(--berry);color:#fff;border-radius:calc(1*var(--u));padding:calc(.7*var(--u)) calc(1.5*var(--u));font-size:calc(1.8*var(--u));line-height:1.2}
+.choice b,.meme-button{background:var(--berry);color:#fff;border-radius:calc(1*var(--u));padding:calc(.7*var(--u)) calc(1.5*var(--u));font-size:calc(1.8*var(--u));line-height:1.2}
 .choice .drink{white-space:nowrap}
 .choice span{color:var(--frost)}
 .verdict .go{align-self:center;flex:none}
@@ -124,3 +124,13 @@ body,button:disabled{
 button:not(:disabled){
   cursor:url(./assets/cursors/bottle-open.png) 13 11,pointer;
   cursor:image-set(url(./assets/cursors/bottle-open.png) 1x,url(./assets/cursors/bottle-open@2x.png) 2x) 13 11,pointer}
+
+/* Мем на весь экран */
+.meme-button{font-weight:700}
+.meme-button:hover{background:#f04c64}
+.meme{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;border:0;padding:calc(4*var(--u)) calc(6*var(--u));background:var(--spruce);color:var(--snow)}
+.meme[open]{display:grid;grid-template-columns:58% 1fr;gap:calc(4*var(--u));align-items:center}
+.meme img{width:100%;height:calc(100vh - 8*var(--u));object-fit:contain}
+.meme .side{display:grid;gap:calc(3*var(--u))}
+.meme h2{font-size:calc(3.4*var(--u))}
+.meme .big{font-size:calc(2.6*var(--u));color:var(--mint)}

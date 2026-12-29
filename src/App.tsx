@@ -29,7 +29,8 @@ export function App() {
       if (e.key !== "Enter" && e.code !== "Space") return;
       const focused = document.activeElement;
       if (focused instanceof HTMLButtonElement && !focused.disabled) return; // кнопка сработает сама
-      const main = document.querySelector<HTMLButtonElement>("[data-main]");
+      const scope = document.querySelector("dialog[open]") ?? document;
+      const main = scope.querySelector<HTMLButtonElement>("[data-main]");
       if (main) {
         e.preventDefault();
         main.click();

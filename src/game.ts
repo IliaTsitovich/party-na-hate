@@ -21,7 +21,7 @@ export interface Result {
   choice: number | null;
   correct: boolean;
   points: number;
-  penalty: { drink: string; task: string } | null;
+  penalty: { drink: string; task: string; meme?: number } | null;
 }
 
 export interface Game {
@@ -100,6 +100,22 @@ export function newGame(players: number[], count: number): Game {
   return { players, steps: [...steps, ...superSteps(players)], at: 0, results: [], phase: "turn" };
 }
 
+const MEME_EVERY = 3;
+
+/** Каждый третий штраф, начиная со второго, достаётся мему, пока мемы не кончатся */
+function nextMeme(results: Result[]): number | undefined {
+  const penalties = results.flatMap((r) => r.penalty ?? []);
+  if (penalties.length % MEME_EVERY !== 1) return undefined;
+  const left = quiz.memes.map((_, i) => i).filter((i) => !penalties.some((p) => p.meme === i));
+  return left.length ? pick(left) : undefined;
+}
+
+function nextPenalty(results: Result[]) {
+  const drink = pick(quiz.drinks);
+  const meme = nextMeme(results);
+  return meme === undefined ? { drink, task: nextTask(results) } : { drink, task: quiz.memes[meme].text, meme };
+}
+
 /** Задания не повторяются, пока не прозвучат все */
 function nextTask(results: Result[]): string {
   const times = (task: string) => results.filter((r) => r.penalty?.task === task).length;
@@ -117,7 +133,7 @@ export function answer(game: Game, choice: number | null): Game {
     choice,
     correct,
     points: correct ? worth(step) : 0,
-    penalty: correct ? null : { drink: pick(quiz.drinks), task: nextTask(game.results) },
+    penalty: correct ? null : nextPenalty(game.results),
   };
   return { ...game, results: [...game.results, result] };
 }

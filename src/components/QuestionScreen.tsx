@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { questionOf, worth, type Result, type Step } from "../game";
 import { quiz } from "../quiz";
+import { MemeTask } from "./MemeTask";
 import { playTick } from "../sound";
 
 const images = import.meta.glob<string>("../assets/images/*", { eager: true, query: "?inline", import: "default" });
@@ -119,7 +120,11 @@ function Verdict({ result, isLast, onNext }: { result: Result; isLast: boolean; 
             <div className="choice">
               <b className="drink">{result.penalty.drink}</b>
               <span>или</span>
-              <b>{result.penalty.task}</b>
+              {result.penalty.meme === undefined ? (
+                <b>{result.penalty.task}</b>
+              ) : (
+                <MemeTask meme={quiz.memes[result.penalty.meme]} />
+              )}
             </div>
           </>
         ) : (
