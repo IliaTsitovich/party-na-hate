@@ -23,10 +23,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #garland{height:calc(7*var(--u));position:relative}
 #garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .wire{fill:none;stroke:var(--branch);stroke-width:3;vector-effect:non-scaling-stroke}
-.bulb{position:absolute;width:calc(1.7*var(--u));height:calc(2.3*var(--u));margin-left:calc(-.85*var(--u));
+.bulb{--b:calc(var(--u)*var(--bulb));position:absolute;width:calc(1.7*var(--b));height:calc(2.3*var(--b));margin-left:calc(-.85*var(--b));
   border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:var(--branch);
-  transform-origin:50% calc(-.5*var(--u));animation:twinkle 2s ease-in-out infinite alternate}
-.bulb::before{content:"";position:absolute;left:28%;right:28%;top:calc(-.5*var(--u));height:calc(.7*var(--u));background:var(--frost);border-radius:2px}
+  transform-origin:50% calc(-.5*var(--b));animation:twinkle 2s ease-in-out infinite alternate}
+.bulb::before{content:"";position:absolute;left:28%;right:28%;top:calc(-.5*var(--b));height:calc(.7*var(--b));background:var(--frost);border-radius:2px}
 .bulb.ok{background:var(--mint);box-shadow:0 0 calc(2*var(--u)) var(--mint)}
 .bulb.no{background:var(--berry)}
 .bulb.now{background:var(--mandarin);box-shadow:0 0 calc(2*var(--u)) var(--mandarin);animation-name:blink}

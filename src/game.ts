@@ -40,7 +40,7 @@ function shuffle<T>(list: T[]): T[] {
   return a;
 }
 
-export const worth = (step: Step) => (step.isSuper ? quiz.superPoints : quiz.points * (step.question + 1));
+export const worth = (step: Step) => (step.isSuper ? quiz.superPoints : Math.min(quiz.points * (step.question + 1), quiz.maxPoints));
 
 const pool = (step: Pick<Step, "source" | "isSuper">) =>
   step.isSuper ? quiz.players[step.source].superQuestions : quiz.players[step.source].questions;

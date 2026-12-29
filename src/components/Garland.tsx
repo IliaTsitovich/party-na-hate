@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Game } from "../game";
 import { useSwing } from "./useSwing";
 
@@ -20,9 +21,11 @@ export function Garland({ game }: { game: Game | null }) {
     return { x, y: wire(x) / 100 };
   });
   const container = useSwing(points);
+  // чем больше вопросов, тем мельче лампочки, чтобы не налезали друг на друга
+  const size = { "--bulb": Math.min(1, 47 / count) } as CSSProperties;
 
   return (
-    <header id="garland" ref={container} aria-hidden="true">
+    <header id="garland" ref={container} style={size} aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
         <path className="wire" d={PATH} />
       </svg>

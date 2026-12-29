@@ -21,6 +21,8 @@ export interface Quiz {
   timer: number;
   /** Первый вопрос стоит points, второй 2 × points и так далее */
   points: number;
+  /** Дороже этого вопросы основной части не бывают */
+  maxPoints: number;
   /** Очки за каждый вопрос супер-игры */
   superPoints: number;
   drinks: string[];
