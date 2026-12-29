@@ -493,7 +493,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Ксюша",
-      gift: { after: 3, video: "ZmgxfMhEs50", wide: true, text: "Ксюша, это для тебя. Я весь твой" },
+      gift: { after: 3, video: "ZmgxfMhEs50", wide: true, text: "Ксюша, это видео для тебя" },
       tasks: ["Скажи по-немецки: «Меня зовут Ксюша, я люблю Вадима»"],
       questions: [
         {
