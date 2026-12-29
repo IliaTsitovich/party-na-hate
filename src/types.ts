@@ -4,6 +4,8 @@ export interface Question {
   wrong: [string, string, string];
   /** Имя файла из src/assets/images */
   image?: string;
+  /** Два-три эмодзи вместо картинки */
+  emoji?: string;
 }
 
 export interface Player {

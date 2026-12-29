@@ -55,7 +55,7 @@ export function QuestionScreen({ step, result, isLast, onAnswer, onNext }: Props
   const size = question.text.length > 130 ? "long" : question.text.length > 55 ? "mid" : "";
 
   return (
-    <main id="stage" className={image ? "ask pic" : "ask"}>
+    <main id="stage" className={image || question.emoji ? "ask pic" : "ask"}>
       <div className="qhead">
         <div>
           <b>{player.name}</b> · {worth(step.question)} очков
@@ -71,7 +71,15 @@ export function QuestionScreen({ step, result, isLast, onAnswer, onNext }: Props
           </button>
         )}
       </div>
-      {image && <img className="photo" src={image} alt="" />}
+      {image ? (
+        <img className="photo" src={image} alt="" />
+      ) : (
+        question.emoji && (
+          <div className="photo emoji" aria-hidden="true">
+            {question.emoji}
+          </div>
+        )
+      )}
       <h2 className={`question ${size}`}>{question.text}</h2>
       <div className="answers">
         {step.order.map((choice, i) => {

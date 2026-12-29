@@ -102,6 +102,7 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 #stage.pic{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto auto auto;align-content:center;column-gap:calc(3*var(--u))!important}
 .pic .qhead,.pic .verdict{grid-column:1/-1}
 .photo{grid-row:2/4;width:100%;height:calc(27*var(--u));object-fit:contain;background:#fff;border-radius:calc(1.2*var(--u));padding:calc(1*var(--u))}
-.pic .question{align-self:end;font-size:calc(2.7*var(--u))}
+.pic .question{align-self:end;font-size:calc(2.3*var(--u))}
 .pic .answers{align-self:start;grid-template-columns:1fr;gap:calc(.8*var(--u))}
 .pic .answer{min-height:calc(4.2*var(--u));padding:calc(.5*var(--u)) calc(1.6*var(--u));font-size:calc(2*var(--u))}
+.emoji{display:grid;place-items:center;background:var(--needle);font-size:calc(9*var(--u));line-height:1.1;white-space:nowrap}
