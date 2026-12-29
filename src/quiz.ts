@@ -497,7 +497,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Ксюша",
-      gift: { after: 3, video: "ZmgxfMhEs50", ratio: 16 / 9, textTop: 74, text: "Ксюша, это видео для тебя" },
+      gift: { after: 3, video: "ksusha.mp4", ratio: 9 / 16, textTop: 84, text: "Ксюша, это видео для тебя" },
       tasks: ["Скажи по-немецки: «Меня зовут Ксюша, я люблю Вадима»"],
       questions: [
         {
