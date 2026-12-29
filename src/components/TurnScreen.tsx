@@ -1,9 +1,10 @@
-import { questionCount, worth, type Game } from "../game";
+import { questionCount, tally, worth, type Game } from "../game";
 import { quiz } from "../quiz";
 
 export function TurnScreen({ game, onShow }: { game: Game; onShow: () => void }) {
   const step = game.steps[game.at];
   const player = quiz.players[step.player];
+  const { correct, wrong } = tally(game, step.player);
   return (
     <main id="stage" className={player.name.length > 9 ? "turn long" : "turn"}>
       <p className="lead">
@@ -13,6 +14,9 @@ export function TurnScreen({ game, onShow }: { game: Game; onShow: () => void })
       <p className="topic">
         {step.isSuper && `Чужая тема: ${quiz.players[step.source].name}, `}
         {worth(step)} очков
+      </p>
+      <p className="lead">
+        Верных ответов: {correct}, ошибок: {wrong}
       </p>
       <button type="button" className="go" data-main onClick={onShow}>
         Показать вопрос

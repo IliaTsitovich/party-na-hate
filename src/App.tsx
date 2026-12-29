@@ -83,7 +83,7 @@ export function App() {
 
   return (
     <>
-      <Garland game={game} />
+      <Garland game={finished || game?.phase === "super" ? null : game} />
       {screen}
       {game && !finished && <Scores game={game} onStop={() => setStopped(true)} />}
       {game && celebrating && (

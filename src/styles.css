@@ -95,6 +95,7 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 #scores .list .now{background:var(--mandarin);color:#2a1500}
 #scores b{margin-left:.5em;font-variant-numeric:tabular-nums;color:var(--snow)}
 #scores .now b{color:inherit}
+#scores small{display:block;text-align:center;font-size:.8em;white-space:nowrap;font-variant-numeric:tabular-nums}
 #scores .stop{flex:none;background:none;box-shadow:inset 0 0 0 2px var(--branch);border-radius:calc(.8*var(--u));padding:calc(.5*var(--u)) calc(1*var(--u));color:var(--frost);font-size:calc(1.3*var(--u))}
 #scores .stop:hover{background:var(--needle);color:var(--snow)}
 

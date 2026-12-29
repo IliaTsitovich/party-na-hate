@@ -58,12 +58,18 @@ export const questionCount = (game: Game, step: Step) =>
 export const score = (game: Game, player: number) =>
   game.results.reduce((sum, r) => sum + (r.player === player ? r.points : 0), 0);
 
+/** Верные ответы и ошибки одного игрока */
+export function tally(game: Game, player: number) {
+  const own = game.results.filter((r) => r.player === player);
+  const correct = own.filter((r) => r.correct).length;
+  return { correct, wrong: own.length - correct };
+}
+
 /** Открытка, если именно этот верный ответ её заработал */
 export function earnedGift(game: Game) {
   const { player } = game.steps[game.at];
   const gift = quiz.players[player].gift;
-  const correct = game.results.filter((r) => r.player === player && r.correct).length;
-  return game.results[game.at]?.correct && correct === gift?.after ? gift : undefined;
+  return game.results[game.at]?.correct && tally(game, player).correct === gift?.after ? gift : undefined;
 }
 
 /** Раздаёт чужие темы: никому не достаётся своя, и по возможности темы не повторяются */
@@ -137,9 +143,12 @@ function pickMeme(results: Result[]): number | undefined {
   return meme;
 }
 
-/** В каждой тройке штрафов один мем, на случайном месте: заранее не угадать, кому он достанется */
-function nextMeme(results: Result[]): number | undefined {
-  const penalties = results.flatMap((r) => r.penalty ?? []).filter((p) => !personalTasks.has(p.task));
+/** У каждого игрока свой счёт: в каждой тройке его штрафов один мем, на случайном месте */
+function nextMeme(player: number, results: Result[]): number | undefined {
+  const penalties = results
+    .filter((r) => r.player === player)
+    .flatMap((r) => r.penalty ?? [])
+    .filter((p) => !personalTasks.has(p.task));
   const place = penalties.length % MEME_EVERY;
   const block = place ? penalties.slice(-place) : [];
   if (block.some((p) => p.meme !== undefined)) return undefined;
@@ -160,7 +169,7 @@ function nextPenalty(player: number, results: Result[]) {
   const drink = pick(quiz.drinks);
   const personal = quiz.players[player].tasks?.find((task) => !results.some((r) => r.penalty?.task === task));
   if (personal) return { drink, task: personal };
-  const meme = nextMeme(results);
+  const meme = nextMeme(player, results);
   return meme === undefined ? { drink, task: nextTask(results) } : { drink, task: quiz.memes[meme].text, meme };
 }
 

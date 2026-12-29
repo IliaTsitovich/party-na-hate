@@ -1,12 +1,12 @@
-import { score, type Game } from "../game";
+import { score, tally, type Game } from "../game";
 import { quiz } from "../quiz";
 
-function penalties(n: number) {
-  if (n === 0) return "без штрафов";
+function mistakes(n: number) {
+  if (n === 0) return "без ошибок";
   const last = n % 10;
   const teen = n % 100 >= 11 && n % 100 <= 14;
-  if (last === 1 && !teen) return `${n} штраф`;
-  return last >= 2 && last <= 4 && !teen ? `${n} штрафа` : `${n} штрафов`;
+  if (last === 1 && !teen) return `${n} ошибка`;
+  return last >= 2 && last <= 4 && !teen ? `${n} ошибки` : `${n} ошибок`;
 }
 
 interface Props {
@@ -21,7 +21,7 @@ export function FinalScreen({ game, onHome, onContinue }: Props) {
     .map((p) => ({
       name: quiz.players[p].name,
       points: score(game, p),
-      misses: game.results.filter((r) => r.player === p && !r.correct).length,
+      ...tally(game, p),
     }))
     .sort((a, b) => b.points - a.points);
   const winners = rows.filter((r) => r.points === rows[0].points).map((r) => r.name);
@@ -39,7 +39,9 @@ export function FinalScreen({ game, onHome, onContinue }: Props) {
           <div key={row.name} className="place">
             <b>{1 + rows.filter((r) => r.points > row.points).length}</b>
             <div>{row.name}</div>
-            <span>{penalties(row.misses)}</span>
+            <span>
+              {row.correct} верно, {mistakes(row.wrong)}
+            </span>
             <b>{row.points}</b>
           </div>
         ))}
