@@ -23,6 +23,8 @@ export interface Gift {
   after: number;
   /** Код видео на YouTube */
   video: string;
+  /** Горизонтальное видео. Без этого поля вертикальное, как Shorts */
+  wide?: boolean;
   /** Надпись поверх видео */
   text: string;
 }

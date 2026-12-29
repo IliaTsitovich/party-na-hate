@@ -25,10 +25,10 @@ function GiftDialog({ gift, onClose }: { gift: Gift; onClose: () => void }) {
   }, []);
 
   return (
-    <dialog ref={dialog} className={opened ? "gift video" : "gift"} onCancel={onClose}>
+    <dialog ref={dialog} className="gift" onCancel={onClose}>
       {opened ? (
         <>
-          <div className="frame">
+          <div className={gift.wide ? "frame wide" : "frame"}>
             <Video id={gift.video} />
             <p>{gift.text}</p>
           </div>
@@ -56,7 +56,7 @@ function Video({ id }: { id: string }) {
   // YouTube не проигрывается внутри страницы, открытой как файл с диска
   if (location.protocol === "file:")
     return (
-      <a href={`https://www.youtube.com/shorts/${id}`} target="_blank" rel="noreferrer">
+      <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer">
         ▶ Открыть видео на YouTube
       </a>
     );
