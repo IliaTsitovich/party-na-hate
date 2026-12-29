@@ -1,4 +1,5 @@
 import type { Game } from "../game";
+import { useSwing } from "./useSwing";
 
 /** Высота провода в процентах, три провиса на всю ширину */
 const wire = (x: number) => 18 + 34 * Math.abs(Math.sin(x * Math.PI * 3));
@@ -11,24 +12,32 @@ function bulbState(game: Game | null, i: number) {
   return i === game.at ? "now" : "";
 }
 
-/** Одна лампочка = один вопрос */
+/** Одна лампочка = один вопрос. Лампочки мигают вразнобой и качаются от курсора. */
 export function Garland({ game }: { game: Game | null }) {
   const count = game ? game.steps.length : 16;
+  const points = Array.from({ length: count }, (_, i) => {
+    const x = (i + 0.5) / count;
+    return { x, y: wire(x) / 100 };
+  });
+  const container = useSwing(points);
+
   return (
-    <header id="garland" aria-hidden="true">
+    <header id="garland" ref={container} aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
         <path className="wire" d={PATH} />
       </svg>
-      {Array.from({ length: count }, (_, i) => {
-        const x = (i + 0.5) / count;
-        return (
-          <div
-            key={i}
-            className={`bulb ${bulbState(game, i)}`}
-            style={{ left: `${x * 100}%`, top: `calc(${wire(x)}% + .3 * var(--u))` }}
-          />
-        );
-      })}
+      {points.map(({ x, y }, i) => (
+        <div
+          key={i}
+          className={`bulb ${bulbState(game, i)}`}
+          style={{
+            left: `${x * 100}%`,
+            top: `calc(${y * 100}% + .3 * var(--u))`,
+            animationDuration: `${1.4 + ((i * 7) % 5) * 0.35}s`,
+            animationDelay: `${-((i * 13) % 11) * 0.3}s`,
+          }}
+        />
+      ))}
     </header>
   );
 }

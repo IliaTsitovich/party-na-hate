@@ -17,6 +17,7 @@ function toggleFullscreen() {
 
 export function App() {
   const [game, setGame] = useState<Game | null>(loadGame);
+  const [stopped, setStopped] = useState(false);
 
   useEffect(() => saveGame(game), [game]);
 
@@ -47,14 +48,23 @@ export function App() {
     setGame(updated);
   }
 
+  function goHome() {
+    setGame(null);
+    setStopped(false);
+  }
+
+  const finished = stopped || game?.phase === "final";
+
   let screen;
   if (!game) {
     screen = <StartScreen onStart={(players) => setGame(newGame(players))} onFullscreen={toggleFullscreen} />;
+  } else if (finished) {
+    screen = <FinalScreen game={game} onHome={goHome} onContinue={stopped ? () => setStopped(false) : undefined} />;
   } else if (game.phase === "turn") {
     screen = <TurnScreen game={game} onShow={() => setGame({ ...game, phase: "question" })} />;
   } else if (game.phase === "super") {
     screen = <SuperScreen game={game} onStart={() => setGame({ ...game, phase: "turn" })} />;
-  } else if (game.phase === "question") {
+  } else {
     screen = (
       <QuestionScreen
         key={game.at}
@@ -65,19 +75,17 @@ export function App() {
         onNext={() => setGame(next(game))}
       />
     );
-  } else {
-    screen = <FinalScreen game={game} onRestart={() => setGame(null)} />;
   }
 
-  const celebrating = game?.phase === "final" || (game?.phase === "question" && game.results[game.at]?.correct);
+  const celebrating = finished ? !!game?.results.length : (game?.phase === "question" && game.results[game.at]?.correct);
 
   return (
     <>
       <Garland game={game} />
       {screen}
-      {game && game.phase !== "final" && <Scores game={game} />}
+      {game && !finished && <Scores game={game} onStop={() => setStopped(true)} />}
       {game && celebrating && (
-        <Confetti key={`${game.phase}-${game.at}`} count={game.phase === "final" ? 160 : 50} />
+        <Confetti key={`${finished}-${game.at}`} count={finished ? 160 : 50} />
       )}
     </>
   );

@@ -9,7 +9,14 @@ function penalties(n: number) {
   return last >= 2 && last <= 4 && !teen ? `${n} штрафа` : `${n} штрафов`;
 }
 
-export function FinalScreen({ game, onRestart }: { game: Game; onRestart: () => void }) {
+interface Props {
+  game: Game;
+  onHome: () => void;
+  /** Есть, только если игру остановили раньше времени */
+  onContinue?: () => void;
+}
+
+export function FinalScreen({ game, onHome, onContinue }: Props) {
   const rows = game.players
     .map((p) => ({
       name: quiz.players[p].name,
@@ -20,7 +27,8 @@ export function FinalScreen({ game, onRestart }: { game: Game; onRestart: () => 
   const winners = rows.filter((r) => r.points === rows[0].points).map((r) => r.name);
 
   let title = `Победа: ${winners[0]}`;
-  if (rows[0].points === 0) title = "Победили напитки";
+  if (!game.results.length) title = "Ещё никто не ответил";
+  else if (rows[0].points === 0) title = "Победили напитки";
   else if (winners.length > 1) title = `Ничья: ${winners.join(", ")}`;
 
   return (
@@ -36,9 +44,16 @@ export function FinalScreen({ game, onRestart }: { game: Game; onRestart: () => 
           </div>
         ))}
       </div>
-      <button type="button" className="go" onClick={onRestart}>
-        Новая игра
-      </button>
+      <div className="row">
+        <button type="button" className="go" onClick={onHome}>
+          На главный экран
+        </button>
+        {onContinue && (
+          <button type="button" className="quiet" onClick={onContinue}>
+            Вернуться в игру
+          </button>
+        )}
+      </div>
     </main>
   );
 }
