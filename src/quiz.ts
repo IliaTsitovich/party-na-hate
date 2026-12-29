@@ -427,6 +427,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Вадим",
+      gift: { after: 3, video: "vadim.mp4", ratio: 1, textTop: 88, text: "Вадим, это для тебя" },
       questions: [
         {
           // Два зажима по 0,5 кг на рисунке нарочно не подписаны: 20 + 20 + 20 + 1
