@@ -12,4 +12,4 @@ npm run build    # сборка в dist/index.html
 
 - **Что менять:** имена, темы, вопросы, напитки, задания и таймер лежат в `src/quiz.ts`, картинки в `src/assets/images`. Вместо картинки можно указать эмодзи.
 - **Клавиши:** `1`–`4` ответ, `Enter` дальше, `Пробел` пауза таймера, `F` на весь экран.
-- **Cloudflare Pages:** команда сборки `npm run build`, папка `dist`.
+- **Публикация:** каждый push в `main` собирает игру и выкладывает её на GitHub Pages: https://iliatsitovich.github.io/party-na-hate/
