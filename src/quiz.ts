@@ -157,7 +157,7 @@ export const quiz: Quiz = {
   players: [
     {
       name: "Максим",
-      gift: { after: 3, video: "maxim.mp4", ratio: 3 / 4, textTop: 84, text: "Максим, это видео для тебя" },
+      gift: { after: 3, video: "maxim.mp4", ratio: 16 / 9, textTop: 84, text: "Максим, это видео для тебя" },
       questions: [
         {
           text: "Максим, ценник мы закрыли. Какая это мойка Kärcher?",
@@ -427,7 +427,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Вадим",
-      gift: { after: 3, video: "vadim.mp4", ratio: 1, textTop: 88, text: "Вадим, это для тебя" },
+      gift: { after: 3, video: "vadim.mp4", ratio: 1, textTop: 86, text: "Вадим, это для тебя" },
       questions: [
         {
           // Два зажима по 0,5 кг на рисунке нарочно не подписаны: 20 + 20 + 20 + 1
