@@ -101,17 +101,20 @@ export function newGame(players: number[], count: number): Game {
 }
 
 const MEME_EVERY = 3;
+const personalTasks = new Set(quiz.players.flatMap((p) => p.tasks ?? []));
 
 /** Каждый третий штраф, начиная со второго, достаётся мему, пока мемы не кончатся */
 function nextMeme(results: Result[]): number | undefined {
-  const penalties = results.flatMap((r) => r.penalty ?? []);
+  const penalties = results.flatMap((r) => r.penalty ?? []).filter((p) => !personalTasks.has(p.task));
   if (penalties.length % MEME_EVERY !== 1) return undefined;
   const left = quiz.memes.map((_, i) => i).filter((i) => !penalties.some((p) => p.meme === i));
   return left.length ? pick(left) : undefined;
 }
 
-function nextPenalty(results: Result[]) {
+function nextPenalty(player: number, results: Result[]) {
   const drink = pick(quiz.drinks);
+  const personal = quiz.players[player].tasks?.find((task) => !results.some((r) => r.penalty?.task === task));
+  if (personal) return { drink, task: personal };
   const meme = nextMeme(results);
   return meme === undefined ? { drink, task: nextTask(results) } : { drink, task: quiz.memes[meme].text, meme };
 }
@@ -133,7 +136,7 @@ export function answer(game: Game, choice: number | null): Game {
     choice,
     correct,
     points: correct ? worth(step) : 0,
-    penalty: correct ? null : nextPenalty(game.results),
+    penalty: correct ? null : nextPenalty(player, game.results),
   };
   return { ...game, results: [...game.results, result] };
 }

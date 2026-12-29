@@ -13,7 +13,7 @@ export interface Meme {
   /** Имя файла из src/assets/memes */
   image: string;
   text: string;
-  /** Если указать, в игре появится кнопка «Показать ответ». Без него судит компания. */
+  /** Открывается кнопкой «Показать правильный ответ» */
   answer: string;
 }
 
@@ -22,6 +22,8 @@ export interface Player {
   questions: Question[];
   /** Вопросы из темы этого игрока для супер-игры, отвечают на них другие */
   superQuestions: Question[];
+  /** Личные задания: достаются только этому игроку, с первой же ошибки, каждое один раз */
+  tasks?: string[];
 }
 
 export interface Quiz {
