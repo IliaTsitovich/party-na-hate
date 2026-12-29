@@ -16,7 +16,7 @@ body{overflow:hidden;
   background:var(--spruce);color:var(--snow);font:500 calc(1.7*var(--u))/1.35 Onest,sans-serif}
 #root{height:100vh;display:grid;grid-template-rows:auto 1fr auto}
 h1,h2,.big{font-family:Dela,Onest,sans-serif;font-weight:400;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
-button{font:inherit;color:inherit;border:0;cursor:pointer}
+button{font:inherit;color:inherit;border:0}
 :focus-visible{outline:calc(.3*var(--u)) solid var(--snow);outline-offset:calc(.3*var(--u))}
 
 /* гирлянда: одна лампочка = один вопрос */
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   background:var(--needle);border-radius:calc(1.2*var(--u));padding:calc(1*var(--u)) calc(2*var(--u));font-weight:700;font-size:calc(2.3*var(--u));line-height:1.2;overflow-wrap:anywhere}
 .answer i{font:400 calc(2.4*var(--u))/1 Dela,sans-serif;color:var(--mandarin);flex:none;width:1.1em}
 button.answer:not(:disabled):hover{background:var(--branch)}
-.answer:disabled{cursor:default}
+
 .answer.right{background:var(--mint);color:#06281a}
 .answer.wrong{background:var(--berry);color:#fff}
 .answer.right i,.answer.wrong i{color:inherit}
@@ -116,3 +116,11 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 .count{background:var(--needle);font-weight:700;font-size:calc(2*var(--u));min-width:calc(5*var(--u));padding:calc(.7*var(--u)) calc(1.4*var(--u));border-radius:calc(1*var(--u))}
 .count:hover{background:var(--branch)}
 .count[aria-pressed=true]{background:var(--mint);color:#06281a}
+
+/* Курсор: бутылка шампанского, над кнопками вылетает пробка. Указывает кончик горлышка. */
+body,button:disabled{
+  cursor:url(./assets/cursors/bottle.png) 13 11,default;
+  cursor:image-set(url(./assets/cursors/bottle.png) 1x,url(./assets/cursors/bottle@2x.png) 2x) 13 11,default}
+button:not(:disabled){
+  cursor:url(./assets/cursors/bottle-open.png) 13 11,pointer;
+  cursor:image-set(url(./assets/cursors/bottle-open.png) 1x,url(./assets/cursors/bottle-open@2x.png) 2x) 13 11,pointer}
