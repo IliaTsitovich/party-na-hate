@@ -31,7 +31,7 @@ function GiftDialog({ gift, onClose }: { gift: Gift; onClose: () => void }) {
       {opened ? (
         <>
           <div className="frame" style={{ "--ratio": gift.ratio } as CSSProperties}>
-            <Video name={gift.video} />
+            <Video name={gift.video} once={gift.once} />
             <p style={{ top: `${gift.textTop}%` }}>{gift.text}</p>
           </div>
           <button key="done" type="button" className="go" data-main autoFocus onClick={onClose}>
@@ -54,9 +54,9 @@ function GiftDialog({ gift, onClose }: { gift: Gift; onClose: () => void }) {
   );
 }
 
-function Video({ name }: { name: string }) {
+function Video({ name, once }: { name: string; once?: boolean }) {
   const file = videos[`../assets/videos/${name}`];
-  if (file) return <video src={file} autoPlay loop playsInline />;
+  if (file) return <video src={file} autoPlay loop={!once} playsInline />;
   // YouTube не проигрывается внутри страницы, открытой как файл с диска
   if (location.protocol === "file:")
     return (

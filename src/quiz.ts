@@ -225,6 +225,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Аня",
+      gift: { after: 3, video: "anya.mp4", ratio: 16 / 9, once: true, textTop: 84, text: "Анечка, это для тебя" },
       questions: [
         {
           text: "Что тут начертил архитектор?",
