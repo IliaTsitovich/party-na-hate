@@ -14,7 +14,7 @@ export interface Meme {
   image: string;
   text: string;
   /** Если указать, в игре появится кнопка «Показать ответ». Без него судит компания. */
-  answer?: string;
+  answer: string;
 }
 
 export interface Player {

@@ -31,15 +31,21 @@ function MemeDialog({ meme, onClose }: { meme: Meme; onClose: () => void }) {
       <img src={images[`../assets/memes/${meme.image}`]} alt="" />
       <div className="side">
         <h2>{meme.text}</h2>
-        {meme.answer && revealed && <p className="big">{meme.answer}</p>}
+        {revealed && <p className="big">{meme.answer}</p>}
         <div className="row">
-          <button type="button" className="go" data-main autoFocus onClick={onClose}>
-            Готово
-          </button>
-          {meme.answer && !revealed && (
-            <button type="button" className="quiet" onClick={() => setRevealed(true)}>
-              Показать ответ
+          {revealed ? (
+            <button key="done" type="button" className="go" data-main autoFocus onClick={onClose}>
+              Готово
             </button>
+          ) : (
+            <>
+              <button key="reveal" type="button" className="go" data-main autoFocus onClick={() => setRevealed(true)}>
+                Показать правильный ответ
+              </button>
+              <button type="button" className="quiet" onClick={onClose}>
+                Закрыть
+              </button>
+            </>
           )}
         </div>
       </div>

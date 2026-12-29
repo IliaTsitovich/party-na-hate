@@ -132,5 +132,6 @@ button:not(:disabled){
 .meme[open]{display:grid;grid-template-columns:58% 1fr;gap:calc(4*var(--u));align-items:center}
 .meme img{width:100%;height:calc(100vh - 8*var(--u));object-fit:contain}
 .meme .side{display:grid;gap:calc(3*var(--u))}
-.meme h2{font-size:calc(3.4*var(--u))}
-.meme .big{font-size:calc(2.6*var(--u));color:var(--mint)}
+.meme h2{font-size:calc(2.8*var(--u))}
+.meme .go{font-size:calc(2.1*var(--u));padding:calc(1.1*var(--u)) calc(2*var(--u))}
+.meme .big{font-size:calc(2.4*var(--u));color:var(--mint)}
