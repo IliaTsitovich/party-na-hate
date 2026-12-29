@@ -1,0 +1,81 @@
+import { useEffect, useState } from "react";
+import { Confetti } from "./components/Confetti";
+import { FinalScreen } from "./components/FinalScreen";
+import { Garland } from "./components/Garland";
+import { QuestionScreen } from "./components/QuestionScreen";
+import { Scores } from "./components/Scores";
+import { StartScreen } from "./components/StartScreen";
+import { TurnScreen } from "./components/TurnScreen";
+import { answer, loadGame, newGame, next, saveGame, type Game } from "./game";
+import { playCorrect, playWrong } from "./sound";
+
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+
+export function App() {
+  const [game, setGame] = useState<Game | null>(loadGame);
+
+  useEffect(() => saveGame(game), [game]);
+
+  // F: на весь экран. Enter или пробел: главная кнопка экрана.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      if (e.code === "KeyF") return toggleFullscreen();
+      if (e.key !== "Enter" && e.code !== "Space") return;
+      const focused = document.activeElement;
+      if (focused instanceof HTMLButtonElement && !focused.disabled) return; // кнопка сработает сама
+      const main = document.querySelector<HTMLButtonElement>("[data-main]");
+      if (main) {
+        e.preventDefault();
+        main.click();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  function handleAnswer(choice: number | null) {
+    if (!game) return;
+    const updated = answer(game, choice);
+    if (updated === game) return;
+    if (updated.results[game.at].correct) playCorrect();
+    else playWrong();
+    setGame(updated);
+  }
+
+  let screen;
+  if (!game) {
+    screen = <StartScreen onStart={(players) => setGame(newGame(players))} onFullscreen={toggleFullscreen} />;
+  } else if (game.phase === "turn") {
+    screen = <TurnScreen step={game.steps[game.at]} onShow={() => setGame({ ...game, phase: "question" })} />;
+  } else if (game.phase === "question") {
+    screen = (
+      <QuestionScreen
+        key={game.at}
+        step={game.steps[game.at]}
+        result={game.results[game.at]}
+        isLast={game.at === game.steps.length - 1}
+        onAnswer={handleAnswer}
+        onNext={() => setGame(next(game))}
+      />
+    );
+  } else {
+    screen = <FinalScreen game={game} onRestart={() => setGame(null)} />;
+  }
+
+  const celebrating = game?.phase === "final" || (game?.phase === "question" && game.results[game.at]?.correct);
+
+  return (
+    <>
+      <Garland game={game} />
+      {screen}
+      {game && game.phase !== "final" && <Scores game={game} />}
+      {game && celebrating && (
+        <Confetti key={`${game.phase}-${game.at}`} count={game.phase === "final" ? 160 : 50} />
+      )}
+    </>
+  );
+}
