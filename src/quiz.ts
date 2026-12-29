@@ -157,6 +157,7 @@ export const quiz: Quiz = {
   players: [
     {
       name: "Максим",
+      gift: { after: 3, video: "maxim.mp4", ratio: 3 / 4, textTop: 84, text: "Максим, это видео для тебя" },
       questions: [
         {
           text: "Максим, ценник мы закрыли. Какая это мойка Kärcher?",
@@ -493,7 +494,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Ксюша",
-      gift: { after: 3, video: "ZmgxfMhEs50", wide: true, text: "Ксюша, это видео для тебя" },
+      gift: { after: 3, video: "ZmgxfMhEs50", ratio: 16 / 9, textTop: 74, text: "Ксюша, это видео для тебя" },
       tasks: ["Скажи по-немецки: «Меня зовут Ксюша, я люблю Вадима»"],
       questions: [
         {
@@ -562,7 +563,7 @@ export const quiz: Quiz = {
     },
     {
       name: "Яна",
-      gift: { after: 3, video: "D1l2U6bQRGU", text: "Яна, это для тебя. Я весь твой" },
+      gift: { after: 3, video: "D1l2U6bQRGU", ratio: 9 / 16, textTop: 62, text: "Яна, это для тебя. Я весь твой" },
       questions: [
         {
           text: "Что значит SPF 50 на креме?",

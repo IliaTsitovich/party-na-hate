@@ -21,10 +21,12 @@ export interface Meme {
 export interface Gift {
   /** После какого по счёту верного ответа она появляется */
   after: number;
-  /** Код видео на YouTube */
+  /** Код видео на YouTube или имя файла .mp4 из src/assets/videos */
   video: string;
-  /** Горизонтальное видео. Без этого поля вертикальное, как Shorts */
-  wide?: boolean;
+  /** Ширина видео, делённая на высоту: 9 / 16, 16 / 9 */
+  ratio: number;
+  /** На какой высоте надпись: 0 верх видео, 100 низ */
+  textTop: number;
   /** Надпись поверх видео */
   text: string;
 }
