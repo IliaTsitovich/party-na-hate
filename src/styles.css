@@ -88,7 +88,7 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 .place b{font-variant-numeric:tabular-nums}
 .place span{color:var(--frost);font-size:calc(1.5*var(--u))}
 
-#scores{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(.4*var(--u)) calc(1*var(--u));padding:calc(1.2*var(--u)) calc(6*var(--u));background:#092420;font-size:calc(1.6*var(--u))}
+#scores{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(.4*var(--u)) calc(.4*var(--u));padding:calc(1.2*var(--u)) calc(1.5*var(--u));background:#092420;font-size:calc(1.6*var(--u))}
 #scores div{padding:calc(.4*var(--u)) calc(1.2*var(--u));border-radius:calc(.8*var(--u));color:var(--frost)}
 #scores div.now{background:var(--mandarin);color:#2a1500}
 #scores b{margin-left:.5em;font-variant-numeric:tabular-nums;color:var(--snow)}
