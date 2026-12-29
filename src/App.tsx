@@ -57,7 +57,7 @@ export function App() {
 
   let screen;
   if (!game) {
-    screen = <StartScreen onStart={(players) => setGame(newGame(players))} onFullscreen={toggleFullscreen} />;
+    screen = <StartScreen onStart={(players, count) => setGame(newGame(players, count))} onFullscreen={toggleFullscreen} />;
   } else if (finished) {
     screen = <FinalScreen game={game} onHome={goHome} onContinue={stopped ? () => setStopped(false) : undefined} />;
   } else if (game.phase === "turn") {

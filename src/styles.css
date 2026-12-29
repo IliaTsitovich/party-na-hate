@@ -111,3 +111,8 @@ button.answer:not(:disabled):hover{background:var(--branch)}
 .pic .answer{min-height:calc(4.2*var(--u));padding:calc(.5*var(--u)) calc(1.6*var(--u));font-size:calc(2*var(--u))}
 .emoji{display:grid;place-items:center;background:var(--needle);font-size:calc(9*var(--u));line-height:1.1;white-space:nowrap}
 .super h2{font-size:calc(9*var(--u))}
+
+.counts{gap:calc(1*var(--u))}
+.count{background:var(--needle);font-weight:700;font-size:calc(2*var(--u));min-width:calc(5*var(--u));padding:calc(.7*var(--u)) calc(1.4*var(--u));border-radius:calc(1*var(--u))}
+.count:hover{background:var(--branch)}
+.count[aria-pressed=true]{background:var(--mint);color:#06281a}

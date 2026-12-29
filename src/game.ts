@@ -1,12 +1,15 @@
 import { quiz } from "./quiz";
 
-const STORAGE_KEY = "ny-quiz-2";
+const STORAGE_KEY = "ny-quiz-3";
 
 export interface Step {
   player: number;
   /** Чья тема: в супер-игре это другой игрок */
   source: number;
+  /** Номер вопроса в списке темы */
   question: number;
+  /** Который это вопрос по счёту для игрока, с нуля */
+  round: number;
   isSuper: boolean;
   /** Порядок ответов на экране: 0 = верный, 1–3 = неверные */
   order: number[];
@@ -40,7 +43,7 @@ function shuffle<T>(list: T[]): T[] {
   return a;
 }
 
-export const worth = (step: Step) => (step.isSuper ? quiz.superPoints : Math.min(quiz.points * (step.question + 1), quiz.maxPoints));
+export const worth = (step: Step) => (step.isSuper ? quiz.superPoints : Math.min(quiz.points * (step.round + 1), quiz.maxPoints));
 
 const pool = (step: Pick<Step, "source" | "isSuper">) =>
   step.isSuper ? quiz.players[step.source].superQuestions : quiz.players[step.source].questions;
@@ -65,20 +68,35 @@ function superSteps(players: number[]): Step[] {
     while (players.some((p, i) => seen.get(p)!.includes(sources[i]))) sources = shuffle(everyone);
     players.forEach((player, i) => {
       seen.get(player)!.push(sources[i]);
-      steps.push({ player, source: sources[i], question, isSuper: true, order: shuffle([0, 1, 2, 3]) });
+      steps.push({ player, source: sources[i], question, round: question, isSuper: true, order: shuffle([0, 1, 2, 3]) });
     });
   }
   return steps;
 }
 
+/** Самое большое число вопросов, которое есть у каждого */
+export const maxQuestions = Math.min(...quiz.players.map((p) => p.questions.length));
+
+/** Случайные count вопросов из total, порядок от лёгких к сложным сохраняется */
+const choose = (total: number, count: number) =>
+  shuffle(Array.from({ length: total }, (_, i) => i))
+    .slice(0, count)
+    .sort((a, b) => a - b);
+
 /** Ходим по кругу: сначала первый вопрос каждому, потом второй и так далее. В конце супер-игра. */
-export function newGame(players: number[]): Game {
-  const rounds = Math.max(...players.map((p) => quiz.players[p].questions.length));
+export function newGame(players: number[], count: number): Game {
+  const chosen = new Map(players.map((p) => [p, choose(quiz.players[p].questions.length, count)]));
   const steps: Step[] = [];
-  for (let question = 0; question < rounds; question++)
+  for (let round = 0; round < count; round++)
     for (const player of players)
-      if (quiz.players[player].questions[question])
-        steps.push({ player, source: player, question, isSuper: false, order: shuffle([0, 1, 2, 3]) });
+      steps.push({
+        player,
+        source: player,
+        question: chosen.get(player)![round],
+        round,
+        isSuper: false,
+        order: shuffle([0, 1, 2, 3]),
+      });
   return { players, steps: [...steps, ...superSteps(players)], at: 0, results: [], phase: "turn" };
 }
 

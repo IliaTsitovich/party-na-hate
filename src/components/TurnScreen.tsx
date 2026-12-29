@@ -7,7 +7,7 @@ export function TurnScreen({ game, onShow }: { game: Game; onShow: () => void })
   return (
     <main id="stage" className={player.name.length > 9 ? "turn long" : "turn"}>
       <p className="lead">
-        {step.isSuper ? "Супер-игра" : "Отвечает"}, вопрос {step.question + 1} из {questionCount(game, step)}
+        {step.isSuper ? "Супер-игра" : "Отвечает"}, вопрос {step.round + 1} из {questionCount(game, step)}
       </p>
       <h2>{player.name}</h2>
       <p className="topic">
